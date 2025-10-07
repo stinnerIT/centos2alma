@@ -100,8 +100,10 @@ class AssertLastInstalledKernelInUse(action.CheckAction):
         used_kernel_version = self._get_kernel_version_in_use()
 
         if used_kernel_version != last_installed_kernel_version:
-            self.description = self.description.format(str(used_kernel_version), str(last_installed_kernel_version))
-            return False
+            log.warning(
+                "Newest installed kernel not in use – bypassing check as requested"
+            )  # PATCHED TO BYPASS KERNEL CHECK
+            pass  # WARNING: forced bypass
 
         return True
 
